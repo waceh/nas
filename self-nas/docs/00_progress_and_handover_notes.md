@@ -2,6 +2,8 @@
 
 > 💡 **본 문서는 다른 세션이나 새로운 대화 컨텍스트로 돌아왔을 때 현재 구축 진행 상황을 즉시 파악하고, 중단된 시점부터 이어서 작업하기 위한 '마스터 인수인계(Handover & Progress)' 문서입니다.**
 
+> 운영 버전, 업그레이드 TODO, 원복 절차는 [운영 패치 노트](../patch-notes/README.md)를 참고한다.
+
 ---
 
 ## 📌 1. 핵심 아키텍처 및 운영 철학 요약
@@ -30,7 +32,7 @@
   - **3번 슬롯 (`nic2` 2.5GbE)**: `vmbr2` (맥북 1:1 직결 전용망 `10.10.10.x`, 핑 ~0.7ms)
   - **4번 슬롯**: 미실장 더미 슬롯
 - **스토리지 티어링**:
-  - **`Host OS 전용` Intel 710 SSD (100GB MLC, Non-Disk)**: Proxmox VE 8.x 베이스 OS (LVM 병합으로 94.5GB 여유 확보 완료)
+  - **`Host OS 전용` Intel 710 SSD (100GB MLC, Non-Disk)**: Proxmox VE 9.3.1 / Debian 13 (2026-11-29 운영 기록) (LVM 병합으로 94.5GB 여유 확보 완료)
   - **`고속 컨테이너` Intel 530 SSD (120GB MLC, Non-Disk)**: Proxmox LVM-Thin `local-530` (LXC 102~107 루트, DB 풀)
   - **`홈 & 라이프 허브` WD Gold 4TB (7200RPM Enterprise)**: 헤놀로지 Raw Passthrough ➔ 5대 공유폴더 (`photo`, `video`, `music`, `temp`, `backups`)
   - **`엔터테인먼트 Cold` WD White 8TB + 18TB (총 26TB CMR)**: 소비성 미디어(`PDS1`, `PDS2`), 평소 모터 정지(스핀다운)
@@ -48,7 +50,7 @@
 | **LXC 107** | **Homepage + Uptime Kuma + MeTube** | 1C / 1GB | Intel 530 SSD (`local-530`) | **✅ 구축 완료**<br/>*(포털 & 24H 관제 & 유튜브 한글 다운로더)* | [`12_homepage_dashboard_and_disk_architecture.md`](12_homepage_dashboard_and_disk_architecture.md)<br>[`16_metube_youtube_media_downloader_guide.md`](16_metube_youtube_media_downloader_guide.md)<br>[`setup_metube_lxc.sh`](../scripts/setup_metube_lxc.sh)<br>[`patch_metube_korean.sh`](../scripts/patch_metube_korean.sh) |
 | **LXC 109** | **Full *Arr Media Automation Stack**<br/>(Jellyseerr + Radarr + Sonarr + Prowlarr + FlareSolverr + qBittorrent) | 2C / 2048MB | Intel 530 SSD + WD Gold Temp 버퍼 + 26TB White | **✅ 완전 구축 완료**<br/>*(미디어 원클릭 요청, 봇 자동 탐색, 보안 우회, 스마트 버퍼링, 2.5G vmbr1 전용선)* | [`17_media_automation_jellyseerr_qbittorrent_guide.md`](17_media_automation_jellyseerr_qbittorrent_guide.md)<br>[`setup_media_automation_lxc.sh`](../scripts/setup_media_automation_lxc.sh) |
 | **LXC 102** | **AdGuard Home** | 1C / 512MB | Intel 530 SSD (`local-530`) | **✅ 구축 완료**<br/>*(광고차단 & 로컬 DNS)* | [`13_adguard_home_dns_setup.md`](13_adguard_home_dns_setup.md)<br>[`setup_adguard_lxc.sh`](../scripts/setup_adguard_lxc.sh) |
-| **Host** | **Cockpit Web GUI** | PVE Host | Debian 12 Native (`:9090`) | **✅ 설치 완료**<br/>*(디스크 S.M.A.R.T/온도)* | [`14_cockpit_disk_monitoring_guide.md`](14_cockpit_disk_monitoring_guide.md)<br>[`setup_cockpit_pve.sh`](../scripts/setup_cockpit_pve.sh) |
+| **Host** | **Cockpit Web GUI** | PVE Host | Debian 13 호스트 (`:9090`) | **✅ 설치 완료**<br/>*(디스크 S.M.A.R.T/온도)* | [`14_cockpit_disk_monitoring_guide.md`](14_cockpit_disk_monitoring_guide.md)<br>[`setup_cockpit_pve.sh`](../scripts/setup_cockpit_pve.sh) |
 | **LXC 106** | **Dev Web Server** | 2C / 2GB | Intel 530 SSD (`local-530`) | **⚪ 대기 (선택)** | Spring Boot / Node 개발용 |
 | **Script** | **통합 전원 제어 (`nas_power.sh`)** | - | Proxmox Host `/root/nas_power.sh` | **✅ 스크립트 제작 완료** | [`nas_power.sh`](../scripts/nas_power.sh) |
 

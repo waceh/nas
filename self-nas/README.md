@@ -5,6 +5,8 @@
 > 📋 **[🚀 작업 진행 현황 및 인수인계 노트 (00)](docs/00_progress_and_handover_notes.md)** — 다른 세션에서 작업 재개 시 필수 참조!
 > 📘 **[Proxmox 설치 이후 전체 과정 한눈에 보기 (통합 가이드)](POST_PROXMOX_SETUP_GUIDE.md)**
 
+[운영 패치 노트 및 원복 절차](patch-notes/README.md)
+
 ## 🖥️ 1. Hardware Specifications
 | 부품              | 모델명                                  | 비고                         |
 |:----------------|:-------------------------------------|:---------------------------|
@@ -43,7 +45,7 @@
 | **LXC 105: Jellyfin Server** | 2 Core / 2GB | Intel 530 SSD (루트/캐시) + WD Gold 4TB (홈비디오) + WD White 26TB (영화/드라마) | Intel UHD 630 iGPU QuickSync HW 가속 미디어 스트리밍 |
 | **LXC 107: Homepage + Kuma + MeTube** | 1 Core / 1GB | Intel 530 SSD (`local-530`) | **올인원 포털 대시보드 (4단 대칭 레이아웃) & Uptime Kuma 24H 장애 관제 & MeTube 유튜브 4K/음원 한글 다운로더** |
 | **LXC 109: Full *Arr Media Stack** | 2 Core / 2GB | Intel 530 SSD + WD Gold Temp 버퍼 + 26TB White | **Jellyseerr(요청) + Radarr(영화) + Sonarr(드라마) + Prowlarr(인덱서) + FlareSolverr(우회) + qBittorrent(다운로더) 완전 무인 자동화 스택 (26TB 스핀다운 보호, 2.5G vmbr1 전용선)** |
-| **Host: Cockpit Web GUI** | PVE Host | Debian 12 Native (`:9090`) | **5대 물리 디스크 실시간 온도 & S.M.A.R.T 건강도 웹 콘솔** |
+| **Host: Cockpit Web GUI** | PVE Host | Debian 13 호스트 (`:9090`) | **5대 물리 디스크 실시간 온도 & S.M.A.R.T 건강도 웹 콘솔** |
 | **LXC 106: Dev Web Server** | 2 Core / 2GB | Intel 530 SSD (MLC, Non-Disk) | Spring Boot / Node.js / Nginx 개인 프로젝트 개발 & 테스트 웹 서버 |
 | *(선택 확장) Windows VM* | *2~4 Core / 4GB* | *Intel 530 SSD or WD Gold 4TB* | *추후 필요 시에만 최소 리소스로 On-Demand 생성 예정* |
 
