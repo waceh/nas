@@ -7,6 +7,8 @@
 > 📘 **[Proxmox 설치 이후 전체 과정 한눈에 보기 (통합 가이드)](POST_PROXMOX_SETUP_GUIDE.md)**
 
 [운영 패치 노트 및 원복 절차](patch-notes/README.md)
+- [2026-12-06 공유기 교체 (ASUS ➔ ipTIME BE3600plus)](patch-notes/2026-12-06-router-swap-asus-to-iptime.md)
+- [2026-11-29 보안 업데이트 및 버전 점검](patch-notes/2026-11-29-security-upgrades.md)
 
 ## 🖥️ 1. Hardware Specifications
 | 부품              | 모델명                                  | 비고                         |
