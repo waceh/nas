@@ -3,7 +3,7 @@
 이 문서는 처음 쓰는 사람도 따라 할 수 있게 정리한 사용법입니다.
 
 - **1부: 사용자용** (가족, 친구 등 계정을 받은 사람): 사진 백업, 음악, 영상, 영화 요청 방법
-  - 웹 페이지: `http://waceh.iptime.org:8088` (원본 `family_guide.html`, 설치 `scripts/setup_family_guide_pve.sh`)
+  - 웹 페이지: **(예정)** 범용 웹서버 구성 후 공개. 원본 `family_guide.html`, 임시 설치 스크립트 `scripts/setup_family_guide_pve.sh`(LXC 107 :8088)
 - **2부: 관리자용**: NAS 켜고 끄기, 관리 화면, 문제 해결
 
 > 계정(아이디/비밀번호)은 이 문서에 적지 않습니다. 관리자에게 받으세요.

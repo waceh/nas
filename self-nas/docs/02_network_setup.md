@@ -80,7 +80,7 @@
 | jellyfin | TCP | `8096` | `192.168.1.105` | `8096` | Jellyfin 영상 |
 | jellyseerr | TCP | `5055` | `192.168.1.109` | `5055` | Jellyseerr 요청 포털 |
 | torrent | TCP/UDP | `6881` | `192.168.1.109` | `6881` | qBittorrent 수신 포트 |
-| family-guide | TCP | `8088` | `192.168.1.107` | `8088` | 사용자용 사용법 페이지 (정적 nginx) |
+| ~~family-guide~~ | TCP | `8088` | `192.168.1.107` | `8088` | **(예정, 미등록)** 사용자용 사용법 페이지. 범용 웹서버(LXC 106 후보) 구성 시 함께 결정 |
 
 > 🔒 **외부에 열지 않는 포트**: DSM `5000/5001`, PVE `8006`, Cockpit `9090`, SSH `22`, qBittorrent 웹 `8080`, MeTube `8081`, Homepage `3000`, Uptime Kuma `3001`, Radarr/Sonarr/Prowlarr. 모두 Tailscale을 켜고 내부 IP로 접속합니다.
 
