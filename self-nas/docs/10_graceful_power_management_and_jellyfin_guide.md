@@ -105,7 +105,7 @@ bash /root/nas_power.sh init-order
 ---
 
 ## 💡 5. 스마트폰 / 원격 전원 팁
-- **켜기 (WOL)**: ipTIME 관리 페이지의 **특수 기능 ➔ WOL 기능**(또는 ipTIME 앱)에서 NAS(`nic0` MAC) 깨우기 ➔ NAS PC 전원 켜짐 ➔ Proxmox가 `order=1 ➔ order=2`로 자동 순차 부팅!
+- **켜기 (WOL)**: ipTIME 관리 페이지의 **특수 기능 ➔ WOL 기능**(`http://192.168.1.1/ui/wol`)에서 NAS(`nic0` MAC) 깨우기. 외부에서는 ipTIME WireGuard VPN으로 접속 ([`02_network_setup.md`](02_network_setup.md) 3-5) ➔ NAS PC 전원 켜짐 ➔ Proxmox가 `order=1 ➔ order=2`로 자동 순차 부팅!
 - **끄기**: 스마트폰 SSH 앱(Termius 등)에서 단축어로 `bash /root/nas_power.sh shutdown-host` 실행 ➔ 1분 내로 모든 데이터 안전 저장 후 본체 전원 완전 Off!
 
 ---

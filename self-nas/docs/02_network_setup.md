@@ -116,6 +116,19 @@ ipTIME은 UPnP가 기본으로 켜져 있어, 내부 기기가 스스로 포트�
 
 DSM은 이제 외부에 열지 않으므로 `80`/`5001` 포트포워딩과 Let's Encrypt 발급을 하지 않습니다. 예전 `your-domain.iptime.org` 인증서가 DSM에 남아 있으면 갱신이 실패하므로 삭제하거나 무시합니다. 나중에 HTTPS가 필요해지면 DSM 대신 리버스 프록시(Caddy 등)와 DNS 인증 방식을 검토합니다.
 
+### 3-5. 외부에서 NAS 켜기 (ipTIME WireGuard + WOL)
+NAS가 꺼지면 Proxmox의 Tailscale도 꺼지므로, 항상 켜져 있는 공유기의 WireGuard VPN을 비상 통로로 씁니다.
+
+1. **특수 기능 ➔ WOL 기능**: `NAS` / `C2-46-44-F3-6C-0D` (1번 슬롯 `nic0`, Intel I219-LM). `ethtool nic0`에서 `Wake-on: g` 확인
+2. **VPN 설정 ➔ WireGuard 서버 설정**
+   - 서버 실행, 인터페이스 주소 `10.170.163.1/24` (맥북 직결 `10.10.10.x`와 겹치지 않게)
+   - 포트: 기본값이 아닌 임의 UDP 포트 (공유기가 자동 개방)
+   - **VPN 내부 통신: `NAT 켜짐`** (꺼짐이면 VPN 대역에서 온 관리 요청을 공유기가 막아 "공유기 정보를 가져오고 있습니다"에서 멈춤)
+   - 피어 `iphone` 추가 ➔ 아이폰 **WireGuard 앱 ➔ + ➔ QR 코드로 생성** (카메라 앱으로 찍으면 엔드포인트를 웹 주소로 착각함)
+3. 사용: LTE에서 WireGuard ON ➔ `http://192.168.1.1/ui/wol` ➔ **PC 켜기** ➔ 약 3분 뒤 WireGuard OFF, Tailscale ON
+   - 공유기 관리 화면은 HTTP 전용이므로 `https://`로 열지 않습니다.
+   - 기기 분실 시 WireGuard 서버 설정에서 해당 피어를 삭제합니다.
+
 ---
 
 ## 🔄 6. 유지관리 주의사항
@@ -167,4 +180,4 @@ DSM은 이제 외부에 열지 않으므로 `80`/`5001` 포트포워딩과 Let's
    for p in 22 23 139 445 2049 5000 5001 8006 8080 2283 4747 8096 5055 6881; do
      nc -z -G2 <공인IP> $p 2>/dev/null && echo "$p OPEN"; done
    ```
-8. **DHCP DNS ➔ AdGuard(`192.168.1.102`)**, WOL 대상 등록(특수 기능 ➔ WOL 기능)
+8. **DHCP DNS ➔ AdGuard(`192.168.1.102`)**, WOL 대상 등록과 WireGuard 서버 재구성 (3-5)
