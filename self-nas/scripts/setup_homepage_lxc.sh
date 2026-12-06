@@ -188,17 +188,17 @@ cat << 'SERVICES_EOF' > /opt/homepage/config/services.yaml
 - \"인프라 & 관제\":
     - \"Proxmox VE\":
         icon: proxmox.png
-        href: https://waceh.iptime.org:8006
+        href: https://192.168.1.200:8006
         description: \"하이퍼바이저 호스트\"
         ping: https://192.168.1.200:8006
     - \"Xpenology DSM\":
         icon: synology.png
-        href: http://waceh.iptime.org:5000
+        href: http://192.168.1.132:5000
         description: \"Pure Storage Core\"
         ping: http://192.168.1.132:5000
     - \"Cockpit GUI\":
         icon: cockpit.png
-        href: https://waceh.iptime.org:9090
+        href: https://192.168.1.200:9090
         description: \"디스크 S.M.A.R.T/온도\"
         ping: https://192.168.1.200:9090
     - \"AdGuard Home\":
@@ -208,7 +208,7 @@ cat << 'SERVICES_EOF' > /opt/homepage/config/services.yaml
         ping: http://192.168.1.102
     - \"Uptime Kuma\":
         icon: uptime-kuma.png
-        href: http://waceh.iptime.org:3001
+        href: http://192.168.1.107:3001
         description: \"24시간 장애 감시\"
         ping: http://127.0.0.1:3001
 
@@ -283,6 +283,6 @@ echo ""
 echo -e "${GREEN}====================================================${NC}"
 echo -e "${GREEN}  Homepage & Uptime Kuma 통합 LXC (${CTID}) 완료!    ${NC}"
 echo -e "${GREEN}====================================================${NC}"
-echo -e " 1. 🏠 Homepage 대시보드: ${BLUE}http://${IP_ADDR%/*}:3000${NC} 또는 ${BLUE}http://waceh.iptime.org:3000${NC}"
-echo -e " 2. 📊 Uptime Kuma 관제:  ${BLUE}http://${IP_ADDR%/*}:3001${NC} 또는 ${BLUE}http://waceh.iptime.org:3001${NC}"
+echo -e " 1. 🏠 Homepage 대시보드: ${BLUE}http://${IP_ADDR%/*}:3000${NC} (외부: Tailscale)"
+echo -e " 2. 📊 Uptime Kuma 관제:  ${BLUE}http://${IP_ADDR%/*}:3001${NC} (외부: Tailscale)"
 echo -e "${GREEN}====================================================${NC}"

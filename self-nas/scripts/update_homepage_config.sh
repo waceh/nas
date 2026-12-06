@@ -6,6 +6,7 @@
 # - 2층: 🎬 미디어 서비스 (1줄 3칸: Immich, Gonic, Jellyfin)
 # - 3층: 🛠️ 인프라 & 관제 (1줄 5칸: PVE, DSM, Cockpit, AdGuard, Uptime Kuma)
 # - 4층: 🌐 Developer & Social (GitHub, Instagram, YouTube 1줄 3칸)
+# - 링크 정책: 외부 개방 포트(2283/4747/8096/5055)는 waceh.iptime.org, 나머지는 내부 IP(외부에서는 Tailscale)
 # ==============================================================================
 
 set -e
@@ -245,7 +246,7 @@ cat << 'SERVICES_BASE' > "$TMP_SERVICES"
 - "미디어 수집 & 다운로드":
     - "MeTube 유튜브 다운로더":
         icon: youtube.png
-        href: http://waceh.iptime.org:8081
+        href: http://192.168.1.107:8081
         description: "YouTube/웹 4K 영상 & 고음질 음원 추출 (WD Gold)"
         ping: http://192.168.1.107:8081
     - "Jellyseerr 미디어 요청":
@@ -255,24 +256,24 @@ cat << 'SERVICES_BASE' > "$TMP_SERVICES"
         ping: http://192.168.1.109:5055
     - "qBittorrent 다운로더":
         icon: qbittorrent.png
-        href: http://waceh.iptime.org:8080
+        href: http://192.168.1.109:8080
         description: "스마트 버퍼링 다운로더 (WD Gold Temp)"
         ping: http://192.168.1.109:8080
 
 - "인프라 & 시스템 관제":
     - "Proxmox 하이퍼바이저":
         icon: proxmox.png
-        href: https://waceh.iptime.org:8006
+        href: https://192.168.1.200:8006
         description: "PVE 호스트 가상화 콘솔"
         ping: https://192.168.1.200:8006
     - "헤놀로지 스토리지 코어":
         icon: synology.png
-        href: http://waceh.iptime.org:5000
+        href: http://192.168.1.132:5000
         description: "순수 Samba/NFS 파일 서버"
         ping: http://192.168.1.132:5000
     - "Cockpit 디스크 건강도":
         icon: cockpit.png
-        href: https://waceh.iptime.org:9090
+        href: https://192.168.1.200:9090
         description: "5대 디스크 S.M.A.R.T & 실시간 온도"
         widget:
           type: customapi
@@ -313,7 +314,7 @@ fi
 cat << 'SERVICES_REST' >> "$TMP_SERVICES"
     - "Uptime Kuma 장애 감시":
         icon: uptime-kuma.png
-        href: http://waceh.iptime.org:3001
+        href: http://192.168.1.107:3001
         description: "24시간 서비스 헬스체크 & 텔레그램 알림"
         widget:
           type: uptimekuma
@@ -404,10 +405,10 @@ docker compose up -d --remove-orphans --force-recreate
 log_ok "Cockpit 포함 완벽 대칭 4단 대시보드 업데이트 완료!"
 echo ""
 echo -e "${GREEN}====================================================${NC}"
-echo -e " 🏠 [포털 대시보드]: ${BLUE}http://waceh.iptime.org:3000${NC} (또는 192.168.1.107:3000)"
-echo -e " 🖥️ [Cockpit 관제]:  ${BLUE}https://waceh.iptime.org:9090${NC} (또는 192.168.1.200:9090)"
+echo -e " 🏠 [포털 대시보드]: ${BLUE}http://192.168.1.107:3000${NC} (외부: Tailscale)"
+echo -e " 🖥️ [Cockpit 관제]:  ${BLUE}https://192.168.1.200:9090${NC} (외부: Tailscale)"
 echo -e " 🛡️ [AdGuard Home]:   ${BLUE}${ADGUARD_URL}${NC}"
-echo -e " 📊 [Uptime Kuma]:   ${BLUE}http://waceh.iptime.org:3001${NC}"
+echo -e " 📊 [Uptime Kuma]:   ${BLUE}http://192.168.1.107:3001${NC}"
 echo -e " 💾 [1층]: 4-Tier 물리 스토리지 (1줄 5칸)"
 echo -e " 🎬 [2층]: 미디어 서비스 (1줄 3칸)"
 echo -e " 🛠️ [3층]: 인프라 & 관제 (1줄 5칸: PVE | DSM | Cockpit | AdGuard | Kuma)"

@@ -202,7 +202,7 @@ yt-dlp 기반 유튜브/웹 영상 4K 비디오 및 MP3/FLAC 고음질 음원을
 curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/setup_metube_lxc.sh | bash
 ```
 
-- **웹 콘솔 주소**: `http://192.168.1.107:8081` (또는 `http://waceh.iptime.org:8081`)
+- **웹 콘솔 주소**: `http://192.168.1.107:8081` (외부: Tailscale 경유)
 - **상세 가이드**: [`docs/16_metube_youtube_media_downloader_guide.md`](../docs/16_metube_youtube_media_downloader_guide.md)
 
 ---

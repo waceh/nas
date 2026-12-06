@@ -49,7 +49,7 @@ systemctl restart cockpit.socket cockpit udisks2 || true
 log_ok "Cockpit 설치 및 서비스 기동 완료!"
 echo ""
 echo -e "${GREEN}====================================================${NC}"
-echo -e " 🖥️ Cockpit 웹 콘솔: ${BLUE}https://192.168.1.200:9090${NC} (또는 https://waceh.iptime.org:9090)"
+echo -e " 🖥️ Cockpit 웹 콘솔: ${BLUE}https://192.168.1.200:9090${NC} (외부: Tailscale)"
 echo -e " 🔑 로그인 계정:    Proxmox ${GREEN}root${NC} 계정 및 비밀번호"
 echo -e " 💾 확인 가능 항목: 5대 디스크 실시간 온도, S.M.A.R.T 건강도, 불량 섹터, 시스템 로그"
 echo -e "${GREEN}====================================================${NC}"
