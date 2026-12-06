@@ -5,6 +5,7 @@
 > 📖 **[waceh NAS 사용 설명서 (사용자용 / 관리자용)](USER_GUIDE.md)** — 처음 쓰는 사람은 여기부터!
 > 📋 **[🚀 작업 진행 현황 및 인수인계 노트 (00)](docs/00_progress_and_handover_notes.md)** — 다른 세션에서 작업 재개 시 필수 참조!
 > 📘 **[Proxmox 설치 이후 전체 과정 한눈에 보기 (통합 가이드)](POST_PROXMOX_SETUP_GUIDE.md)**
+> 📝 **[TODO (보류 및 남은 작업)](TODO.md)** — 웹서버·DB·실험 환경 구상, 남은 검증 항목
 
 [운영 패치 노트 및 원복 절차](patch-notes/README.md)
 - [2026-12-06 공유기 교체 (ASUS ➔ ipTIME BE3600plus)](patch-notes/2026-12-06-router-swap-asus-to-iptime.md)
