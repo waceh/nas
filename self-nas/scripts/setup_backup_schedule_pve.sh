@@ -2,7 +2,7 @@
 # ==============================================================================
 # Proxmox VE Automated Daily Backup Scheduler Installer (self-nas)
 # ==============================================================================
-# - 매일 새벽 04:00 전체 VM/LXC 컨테이너(101~107) 무중단(Snapshot) 자동 백업
+# - 매일 새벽 04:00 DSM VM 101을 제외한 게스트 무중단(Snapshot) 자동 백업
 # - 저장소: WD Gold 4TB 엔터프라이즈 금고 (nas-backups)
 # - 보관 정책: keep-last=3 (최신 3개 상시 유지, 이전 백업 자동 롤링 삭제)
 # ==============================================================================
@@ -55,9 +55,10 @@ vzdump: ${JOB_ID}
 	schedule 04:00
 	storage ${TARGET_STORAGE}
 	all 1
+	exclude 101
 	mode snapshot
 	compress zstd
-	keep-last 3
+	prune-backups keep-last=3
 	quiet 1
 
 JOB_EOF
@@ -67,7 +68,7 @@ echo ""
 echo -e "${GREEN}====================================================${NC}"
 echo -e " ⏰ 백업 주기:    ${BLUE}매일 새벽 04:00 (무중단 Live Snapshot)${NC}"
 echo -e " 💾 저장소:       ${BLUE}${TARGET_STORAGE} (WD Gold 4TB 금고)${NC}"
-echo -e " 📦 대상:         ${BLUE}전체 게스트 (LXC 102, 103, 104, 105, 107, VM 101)${NC}"
+echo -e " 📦 대상:         ${BLUE}DSM VM 101 제외 (현재 LXC 102, 103, 104, 105, 107, 109)${NC}"
 echo -e " 🗜️ 압축 방식:    ${BLUE}Zstandard (zstd) 초고속 압축${NC}"
 echo -e " ♻️ 보관 정책:    ${GREEN}최신 3회분 상시 보관 (이전 백업 자동 롤링 삭제)${NC}"
 echo -e "===================================================="
