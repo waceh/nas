@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/set
 
 - **컨테이너 ID**: `103` (Debian 12 Privileged, 2 Core, 4GB RAM, 16GB SSD)
 - **NFS 스토리지**: `192.168.1.132:/volume1/photo` ➔ `/mnt/photo`
-- **웹/API 포트**: `http://your-domain.asuscomm.com:2283`
+- **웹/API 포트**: `http://your-domain.iptime.org:2283`
 - **상세 가이드**: [`docs/09_immich_caddy_https_and_storage_setup.md`](../docs/09_immich_caddy_https_and_storage_setup.md)
 
 ---
@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/set
 
 - **컨테이너 ID**: `104` (Debian 12, 1 Core, 512MB RAM, 8GB SSD)
 - **NFS 스토리지**: `192.168.1.132:/volume1/music` ➔ `/mnt/music`
-- **웹/API 포트**: `http://your-domain.asuscomm.com:4747`
+- **웹/API 포트**: `http://your-domain.iptime.org:4747`
 - **지원**: Amperfy(iOS 오픈소스 강추), Ultrasonic/DSub(Android FOSS), Substreamer, Feishin, Apple CarPlay / Android Auto (모두 100% 완전 무료)
 
 ---
@@ -97,7 +97,7 @@ curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/upd
 ```
 
 - **컨테이너 ID**: `107` (Debian 12, 1 Core, 512MB RAM, 4GB SSD on `local-530`)
-- **접속 포트**: `http://192.168.1.107:3000` (외부: `http://your-domain.asuscomm.com:3000`)
+- **접속 포트**: `http://192.168.1.107:3000` (외부: `http://your-domain.iptime.org:3000`)
 - **상세 가이드**: [`docs/12_homepage_dashboard_and_disk_architecture.md`](../docs/12_homepage_dashboard_and_disk_architecture.md)
 
 ---
@@ -202,7 +202,7 @@ yt-dlp 기반 유튜브/웹 영상 4K 비디오 및 MP3/FLAC 고음질 음원을
 curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/setup_metube_lxc.sh | bash
 ```
 
-- **웹 콘솔 주소**: `http://192.168.1.107:8081` (또는 `http://waceh.asuscomm.com:8081`)
+- **웹 콘솔 주소**: `http://192.168.1.107:8081` (또는 `http://waceh.iptime.org:8081`)
 - **상세 가이드**: [`docs/16_metube_youtube_media_downloader_guide.md`](../docs/16_metube_youtube_media_downloader_guide.md)
 
 ---

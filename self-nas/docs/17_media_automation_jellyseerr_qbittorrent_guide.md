@@ -35,14 +35,14 @@ flowchart TB
 
 ## 🌟 2. 6대 서비스 포트 및 역할 정의
 
-| 서비스 명칭 | 내부 접속 포트 | 외부 접속 포트 (ASUS DDNS) | 소모 RAM | 핵심 역할 |
+| 서비스 명칭 | 내부 접속 포트 | 외부 접속 포트 (ipTIME DDNS) | 소모 RAM | 핵심 역할 |
 | :--- | :--- | :--- | :---: | :--- |
-| 🍿 **Jellyseerr** | `http://192.168.1.109:5055` | `http://waceh.asuscomm.com:5055` | ~100 MB | 넷플릭스 스타일 미디어 탐색 및 원클릭 요청 UI |
+| 🍿 **Jellyseerr** | `http://192.168.1.109:5055` | `http://waceh.iptime.org:5055` | ~100 MB | 넷플릭스 스타일 미디어 탐색 및 원클릭 요청 UI |
 | 🤖 **Radarr** | `http://192.168.1.109:7878` | - | ~90 MB | 영화 전담 자동 탐색, 화질 매칭 및 `/pds1/Video/Movie` 자동 분류 |
 | 📺 **Sonarr** | `http://192.168.1.109:8989` | - | ~90 MB | 드라마/예능/애니 전담 에피소드 추적 및 `/pds1/Video/drama` 자동 분류 |
 | 🔍 **Prowlarr** | `http://192.168.1.109:9696` | - | ~80 MB | 1337x, YTS, EZTV 등 전 세계 토렌트 인덱서 통합 관리 및 Radarr/Sonarr 자동 공급 |
 | 🛡️ **FlareSolverr** | `http://192.168.1.109:8191` | - | ~90 MB | 국내 통신사 SNI 차단 및 Cloudflare 봇 방어벽 자동 우회 프록시 |
-| ⚡ **qBittorrent** | `http://192.168.1.109:8080` | `http://waceh.asuscomm.com:8080` | ~80 MB | 스마트 버퍼링 다운로더 (WD Gold 4TB 임시 조각 쓰기) |
+| ⚡ **qBittorrent** | `http://192.168.1.109:8080` | `http://waceh.iptime.org:8080` | ~80 MB | 스마트 버퍼링 다운로더 (WD Gold 4TB 임시 조각 쓰기) |
 
 ---
 

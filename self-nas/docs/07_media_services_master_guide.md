@@ -67,7 +67,7 @@ flowchart TB
 | **추천 서버 솔루션** | **`Gonic`** (Go 기반 초경량 **디렉토리/폴더 트리 탐색 특화** 음악 서버, Subsonic API 호환, RAM 30MB) 또는 **`Jellyfin`** |
 | **스토리지 위치** | **WD Gold 4TB** (`/volume1/music` 또는 18TB 보관 음원 NFS 마운트) |
 | **📱 스마트폰 / 태블릿 접근 (100% 완전 무료 & 오픈소스)** | • **아이폰/아이패드 (iOS)**: **`Amperfy`** (오픈소스 100% 무료, 애플뮤직 스타일, 폴더 브라우징), **`Substreamer`** (완전 무료)<br/>• **안드로이드/갤럭시 (Android)**: **`Ultrasonic`** / **`DSub`** (오픈소스 FOSS, 폴더 트리 탐색 최강, 무료 다운로드), **`Substreamer`** (완전 무료)<br/>• **차량 연동**: **Apple CarPlay / Android Auto** 완벽 지원 (무료 오프라인 다운로드 재생) |
-| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.asuscomm.com:4747`<br/>• **전용 데스크톱 앱**: **`Feishin`** (Mac / Windows 전용 100% 무료 오픈소스 무손실 플레이어) |
+| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.iptime.org:4747`<br/>• **전용 데스크톱 앱**: **`Feishin`** (Mac / Windows 전용 100% 무료 오픈소스 무손실 플레이어) |
 | **🛠️ NAS 설치 및 세팅** | 1. 헤놀로지 4TB(또는 18TB)의 `music` 공유 폴더에 NFS 권한 부여 (`192.168.1.0/24`)<br/>2. Proxmox에 초경량 LXC 컨테이너(104) 생성 후 `music` 폴더 NFS 마운트 ➔ Gonic 실행 |
 
 ---
@@ -82,7 +82,7 @@ flowchart TB
 | **스토리지 위치** | • **영상 파일 원본**: **WD White 18TB** (`/volumeX/video` - 기존 대용량 영상 그대로)<br/>• **포스터/자막/트랜스코딩 캐시**: **Intel 530 SSD** (무소음, HDD 슬립 유지) |
 | **📱 스마트폰 / 태블릿 접근** | • **아이폰/아이패드**: **`Swiftfin`** (네이티브 고성능 앱) 또는 **`Jellyfin Mobile`**<br/>• **안드로이드**: **`Jellyfin Mobile`** 또는 **`Findroid`** |
 | **📺 스마트 TV / Apple TV** | • **`Jellyfin for Android TV`** (삼성/LG/구글TV 전용 앱) 또는 **`Jellyfin for Apple TV`** |
-| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.asuscomm.com:8096`<br/>• **전용 데스크톱 앱**: **`Jellyfin Media Player`** (모든 4K HDR/자막 무변환 다이렉트 재생) |
+| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.iptime.org:8096`<br/>• **전용 데스크톱 앱**: **`Jellyfin Media Player`** (모든 4K HDR/자막 무변환 다이렉트 재생) |
 | **🛠️ NAS 설치 및 세팅** | 1. 헤놀로지 18TB `video` 공유 폴더에 NFS 권한 부여<br/>2. Proxmox LXC 105에 `/dev/dri` iGPU 패스스루 등록<br/>3. LXC 105에 18TB `video` NFS 마운트 ➔ Jellyfin 공식 설치 |
 
 ---
@@ -96,7 +96,7 @@ flowchart TB
 | **추천 서버 솔루션** | **`Immich`** (CLIP AI 자연어 검색, 얼굴/인물 인식, 타임라인, 지도 뷰) |
 | **스토리지 위치** | • **과거 보관 사진**: **WD White 18TB** (Immich 외부 라이브러리로 0초 인덱싱)<br/>• **새 스마트폰 사진 백업**: **WD Gold 4TB** (실시간 자동 업로드 백업)<br/>• **DB & AI 벡터 인덱스**: **Intel 530 SSD** (PostgreSQL + pgvector 초고속 연산) |
 | **📱 스마트폰 / 태블릿 접근** | • **`Immich` 공식 모바일 앱** (iOS / Android)<br/>• 백그라운드 자동 사진/동영상 백업, 날짜별 줌인/줌아웃 타임라인, 가족 공유 앨범 |
-| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.asuscomm.com:2283` (구글포토와 동일한 반응형 웹) |
+| **💻 PC / Mac 접근** | • **웹 브라우저**: `http://your-domain.iptime.org:2283` (구글포토와 동일한 반응형 웹) |
 | **🛠️ NAS 설치 및 세팅** | 1. 헤놀로지 4TB(`photo`) 및 18TB(과거사진)에 NFS 권한 부여<br/>2. Proxmox LXC 103에 Docker Compose로 Immich 배포 ➔ NFS 마운트 연결 |
 
 ---
@@ -113,12 +113,12 @@ flowchart TB
 
 ## 🌐 3. 네트워크 포트 및 접속 주소 총괄표
 
-| 서비스명 | 내부 IP & 포트 | 외부 접속 주소 (ASUS DDNS) | 추천 클라이언트 앱 (100% 무료) |
+| 서비스명 | 내부 IP & 포트 | 외부 접속 주소 (ipTIME DDNS) | 추천 클라이언트 앱 (100% 무료) |
 | :--- | :--- | :--- | :--- |
-| **📸 사진 (Immich)** | `192.168.1.103:2283` | `http://your-domain.asuscomm.com:2283` | Immich (iOS / Android / Web) |
-| **🎵 음악 (Gonic)** | `192.168.1.104:4747` | `http://your-domain.asuscomm.com:4747` | Amperfy, Ultrasonic, DSub, Substreamer, Feishin |
-| **🎬 영상 (Jellyfin)** | `192.168.1.105:8096` | `http://your-domain.asuscomm.com:8096` | Swiftfin, Jellyfin Mobile, TV 앱 |
-| **📁 DSM 관리 / Drive** | `192.168.1.132:5001` | `https://your-domain.asuscomm.com:5001` (🔒) | Synology Drive, DS file, 웹 브라우저 |
+| **📸 사진 (Immich)** | `192.168.1.103:2283` | `http://your-domain.iptime.org:2283` | Immich (iOS / Android / Web) |
+| **🎵 음악 (Gonic)** | `192.168.1.104:4747` | `http://your-domain.iptime.org:4747` | Amperfy, Ultrasonic, DSub, Substreamer, Feishin |
+| **🎬 영상 (Jellyfin)** | `192.168.1.105:8096` | `http://your-domain.iptime.org:8096` | Swiftfin, Jellyfin Mobile, TV 앱 |
+| **📁 DSM 관리 / Drive** | `192.168.1.132:5001` | `https://your-domain.iptime.org:5001` (🔒) | Synology Drive, DS file, 웹 브라우저 |
 | **⚡ PVE 하이퍼바이저** | `192.168.1.200:8006` | `https://192.168.1.200:8006` | 웹 브라우저 (내부/VPN 전용) |
 
 ---

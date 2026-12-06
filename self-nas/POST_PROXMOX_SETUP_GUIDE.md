@@ -245,5 +245,5 @@ apt update && apt install -y git curl openjdk-17-jdk nodejs npm nginx
 
 모든 서비스가 로컬 내부 IP에서 완성된 후 진행합니다.
 
-1. **ASUS 공유기 고정 IP 예약**: Proxmox 호스트, 헤놀로지 VM, 각 LXC 컨테이너 MAC 주소에 고정 IP 부여.
-2. **이중 NAT 정리 / 포트포워딩**: 외부 접속이 필요할 때 포트포워딩 및 DDNS/VPN 세팅.
+1. **고정 IP는 각 기기에 직접 지정**: Proxmox 호스트, 헤놀로지 VM(DSM 네트워크 설정), 각 LXC에 정적 IP를 넣습니다. 공유기 DHCP 예약에 의존하면 공유기를 바꿀 때 IP가 바뀝니다(2026-12-06 교체 때 헤놀로지가 `.132` 대신 `.12`를 받은 사례).
+2. **이중 NAT 정리 / 포트포워딩**: U+ Super DMZ, ipTIME DDNS(`waceh.iptime.org`), 포트포워딩. 절차는 [`02_network_setup.md`](docs/02_network_setup.md) 참고.

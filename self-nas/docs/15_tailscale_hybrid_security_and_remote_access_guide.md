@@ -15,8 +15,8 @@ flowchart TD
         AdminUser["👑 관리자 본인<br/>(Tailscale 2FA 앱 활성화)"]
     end
 
-    subgraph ASUS_Router["🛡️ ASUS 공유기 (192.168.1.1)"]
-        PortForward["🚪 포트포워딩 개방 포트<br/>• Immich (2283)<br/>• Gonic (4747)<br/>• Jellyfin (8096)"]
+    subgraph Router["🛡️ ipTIME 공유기 (192.168.1.1)"]
+        PortForward["🚪 포트포워딩 개방 포트<br/>• Immich (2283)<br/>• Gonic (4747)<br/>• Jellyfin (8096)<br/>• Jellyseerr (5055)"]
         BlockedPorts["🔒 폐쇄된 관리자 포트 (외부 차단)<br/>• PVE (8006), DSM (5000)<br/>• Cockpit (9090), SSH (22)"]
     end
 
@@ -41,7 +41,7 @@ flowchart TD
         end
     end
 
-    FamilyUser -->|"waceh.asuscomm.com:포트 (VPN 불필요)"| PortForward
+    FamilyUser -->|"waceh.iptime.org:포트 (VPN 불필요)"| PortForward
     PortForward --> LXC_103
     PortForward --> LXC_104
     PortForward --> LXC_105
@@ -75,9 +75,9 @@ flowchart TD
 
 가족 구성원은 VPN을 켤 필요 없이 앱에 아래 주소를 입력하여 사용합니다:
 
-- **📸 Immich iOS/Android 앱**: `http://waceh.asuscomm.com:2283`
-- **🎵 Amperfy (음악) iOS 앱**: `http://waceh.asuscomm.com:4747`
-- **🎬 Swiftfin / Jellyfin 비디오 앱**: `http://waceh.asuscomm.com:8096`
+- **📸 Immich iOS/Android 앱**: `http://waceh.iptime.org:2283`
+- **🎵 Amperfy (음악) iOS 앱**: `http://waceh.iptime.org:4747`
+- **🎬 Swiftfin / Jellyfin 비디오 앱**: `http://waceh.iptime.org:8096`
 
 ---
 

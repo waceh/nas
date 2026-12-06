@@ -21,7 +21,7 @@ pct create 105 local:vztmpl/debian-12-standard_12.x_amd64.tar.zst \
 ```
 - **Unprivileged** 기본 권장 (보안상 안전). 단, 하드웨어 트랜스코딩(iGPU 패스스루) 쓰려면 `/dev/dri` 접근 위해 privileged 전환 또는 unprivileged + uid/gid 매핑 필요 (5-2 참고)
 - 템플릿 목록 확인: `pveam available`, 다운로드: `pveam download local debian-12-standard_12.x_amd64.tar.zst`
-- ASUS 공유기에서 이 LXC도 고정 IP 예약 권장 (`02_network_setup.md` 방식과 동일)
+- LXC 네트워크에 정적 IP(`192.168.1.105/24`, gw `192.168.1.1`)를 직접 지정 권장. 공유기 DHCP 예약에 의존하지 않음 (`02_network_setup.md` 8장 참고)
 
 ## 2. 미디어 디스크 접근
 `03_disk_passthrough.md` 및 `05_wd_gold_storage_setup.md`의 **방법 A(NFS 공유)** 사용 — WD Gold 4TB 디스크는 헤놀로지 VM에 raw로 패스스루된 상태이므로 초고속 내부 NFS 공유로 마운트합니다.

@@ -20,7 +20,7 @@ flowchart TB
     classDef client fill:#3b3a30,stroke:#8c827a,stroke-width:1px,color:#fff;
 
     %% 1. Clients
-    subgraph Clients["📱 사용자 클라이언트 (LAN / 외부 ASUS DDNS)"]
+    subgraph Clients["📱 사용자 클라이언트 (LAN / 외부 ipTIME DDNS)"]
         Mobile_Immich["📱 스마트폰 (Immich AI 사진 백업 :2283)"]:::client
         Mobile_Syno["📱 스마트폰 (Synology Photos / DS file :5001)"]:::client
         SmartTV_Jelly["📺 스마트 TV / PC (Jellyfin 스트리밍 :8096)"]:::client
@@ -122,9 +122,9 @@ flowchart TB
 
 | 서비스 | 컨테이너 ID / OS | 내부 IP & 포트 | 외부 접속 도메인 주소 |
 | :--- | :--- | :--- | :--- |
-| **헤놀로지 DSM** | VM 101 (DSM 7.2.x) | `192.168.1.132:5001` | `https://your-domain.asuscomm.com:5001` (🔒 SSL) |
-| **Immich Web/API** | LXC 103 (Debian 12) | `192.168.1.103:2283` | `http://your-domain.asuscomm.com:2283` |
-| **Jellyfin Web** | LXC 105 (Debian 12) | `192.168.1.105:8096` | `http://your-domain.asuscomm.com:8096` |
+| **헤놀로지 DSM** | VM 101 (DSM 7.2.x) | `192.168.1.132:5001` | `https://your-domain.iptime.org:5001` (🔒 SSL) |
+| **Immich Web/API** | LXC 103 (Debian 12) | `192.168.1.103:2283` | `http://your-domain.iptime.org:2283` |
+| **Jellyfin Web** | LXC 105 (Debian 12) | `192.168.1.105:8096` | `http://your-domain.iptime.org:8096` |
 | **Proxmox 호스트** | PVE Host OS | `192.168.1.200:8006` | `https://192.168.1.200:8006` (내부 관리 전용) |
 
 ---
@@ -235,15 +235,15 @@ exit
 
 ---
 
-### [4단계] ASUS 공유기 포트포워딩 등록 및 외부 접속 확인
+### [4단계] ipTIME 공유기 포트포워딩 등록 및 외부 접속 확인
 
-ASUS 관리자(`192.168.1.1`) ➔ **[WAN] ➔ [가상 서버 / 포트 포워딩]**에 2개 추가:
+ipTIME 관리자(`192.168.1.1`) ➔ **NAT/라우터 관리 ➔ 포트포워드 설정**에 2개 추가 (전체 목록은 [`02_network_setup.md`](02_network_setup.md) 3-2):
 1. **Immich**: 외부 `2283` ➔ 내부 `192.168.1.103:2283` (TCP)
 2. **Jellyfin**: 외부 `8096` ➔ 내부 `192.168.1.105:8096` (TCP)
 
 ---
 
 ### 📱 5. 최종 접속 확인 주소:
-* **Immich 모바일 앱 / 웹**: `http://your-domain.asuscomm.com:2283` (초기 관리자 계정 생성)
-* **Jellyfin 스마트TV / 웹**: `http://your-domain.asuscomm.com:8096` (라이브러리 경로 `/mnt/video` 등록 ➔ 관리자 대시보드에서 `Intel QuickSync (QSV)` 활성화)
-* **Synology Photos / DS video**: `https://your-domain.asuscomm.com:5001` (동일 원본 데이터 동시 열람)
+* **Immich 모바일 앱 / 웹**: `http://your-domain.iptime.org:2283` (초기 관리자 계정 생성)
+* **Jellyfin 스마트TV / 웹**: `http://your-domain.iptime.org:8096` (라이브러리 경로 `/mnt/video` 등록 ➔ 관리자 대시보드에서 `Intel QuickSync (QSV)` 활성화)
+* **Synology Photos / DS video**: Tailscale ON ➔ `https://192.168.1.132:5001` (DSM은 외부 포트를 열지 않음)

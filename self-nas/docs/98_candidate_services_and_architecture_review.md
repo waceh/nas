@@ -86,7 +86,7 @@ flowchart TB
 ### ① ⚡ 관제 & 인프라 (Monitoring & Infrastructure)
 
 #### ✅ [실제 구축 완료] 🏠 Homepage 올인원 대시보드 (LXC 107)
-- **상태**: 구축 완료 (`http://192.168.1.107:3000` / `http://waceh.asuscomm.com:3000`)
+- **상태**: 구축 완료 (`http://192.168.1.107:3000` / `http://waceh.iptime.org:3000`)
 - **특징**: 4단 5열 대칭 레이아웃, 호스트 전체 CPU/RAM 바인드 마운트, 5대 물리 스토리지 여유 용량 관제.
 - **상세 가이드**: [`docs/12_homepage_dashboard_and_disk_architecture.md`](12_homepage_dashboard_and_disk_architecture.md)
 

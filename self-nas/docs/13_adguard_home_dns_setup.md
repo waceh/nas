@@ -44,9 +44,9 @@ curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/set
 
 집안의 모든 기기(스마트폰, 스마트TV 등)에 자동으로 광고 차단이 적용되도록 하려면 공유기 설정을 변경합니다:
 
-1. **ASUS 공유기 관리 페이지** (`http://192.168.1.1`) 접속.
-2. **[LAN] ➔ [DHCP 서버]** 메뉴 이동.
-3. **DNS 및 WINS 서버 설정** 항목에서:
+1. **ipTIME 공유기 관리 페이지** (`http://192.168.1.1`) 접속.
+2. **네트워크 관리 ➔ DHCP 서버 설정** 메뉴 이동.
+3. DNS 항목에서:
    - **DNS Server 1**: `192.168.1.102` (AdGuard Home IP)
    - **DNS Server 2**: `1.1.1.1` (보조 Cloudflare DNS - 비상용)
 4. **[적용]** 클릭.

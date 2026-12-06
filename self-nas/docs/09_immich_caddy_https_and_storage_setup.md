@@ -22,7 +22,7 @@ flowchart TB
     end
 
     %% Router
-    Router["🌐 ASUS 공유기 (DDNS: your-domain.asuscomm.com)<br/>• 포트 2283 ➔ 192.168.1.103:2283 (Immich Photo)<br/>• 포트 4747 ➔ 192.168.1.104:4747 (Gonic Music)"]:::pve
+    Router["🌐 ipTIME 공유기 (DDNS: your-domain.iptime.org)<br/>• 포트 2283 ➔ 192.168.1.103:2283 (Immich Photo)<br/>• 포트 4747 ➔ 192.168.1.104:4747 (Gonic Music)"]:::pve
 
     %% Proxmox Native LXC (Intel 530 SSD local-530 위 구동)
     subgraph PVE_Host["⚡ Proxmox VE 호스트 (192.168.1.200) - Intel 530 SSD (local-530)"]
@@ -142,20 +142,20 @@ flowchart TB
 
 | 서비스 | 내부 접속 주소 | 외부 접속 주소 | 스토리지 위치 |
 | :--- | :--- | :--- | :--- |
-| **Immich Photo** | `http://192.168.1.103:2283` | `http://your-domain.asuscomm.com:2283` | **Intel 530 SSD** (LXC/DB)<br/>**WD Gold 4TB** (`/volume1/photo`) |
-| **Gonic Music** | `http://192.168.1.104:4747` | `http://your-domain.asuscomm.com:4747` | **Intel 530 SSD** (LXC/DB)<br/>**WD Gold 4TB** (`/volume1/music`) |
+| **Immich Photo** | `http://192.168.1.103:2283` | `http://your-domain.iptime.org:2283` | **Intel 530 SSD** (LXC/DB)<br/>**WD Gold 4TB** (`/volume1/photo`) |
+| **Gonic Music** | `http://192.168.1.104:4747` | `http://your-domain.iptime.org:4747` | **Intel 530 SSD** (LXC/DB)<br/>**WD Gold 4TB** (`/volume1/music`) |
 | **헤놀로지 DSM** | `https://192.168.1.132:5001` | 내부망 전용 관리 | **WD Gold / White HDD** |
 | **Proxmox Host** | `https://192.168.1.200:8006` | 내부망 전용 관리 | **Intel 710 SSD** (Host OS) |
 
 ---
 
-### 🌐 공유기(ASUS) 포트포워딩 설정 & 포트 변경 가이드 (Navidrome ➔ Gonic)
+### 🌐 공유기(ipTIME) 포트포워딩 설정 & 포트 변경 가이드 (Navidrome ➔ Gonic)
 
 외부(LTE/5G 모바일 앱, 차량 CarPlay)에서 Gonic 음악 서버에 접속하려면 **공유기 포트포워딩**을 업데이트해야 합니다:
 
-#### 1. ASUS 공유기 설정 위치
-- 브라우저 접속: `http://192.168.1.1` (또는 `http://router.asus.com`)
-- 메뉴 이동: **고급 설정 ➔ WAN ➔ 가상 서버 / 포트 포워딩 (Port Forwarding)**
+#### 1. ipTIME 공유기 설정 위치
+- 브라우저 접속: `http://192.168.1.1`
+- 메뉴 이동: **NAT/라우터 관리 ➔ 포트포워드 설정** (전체 목록은 [`02_network_setup.md`](02_network_setup.md) 3-2)
 
 #### 2. 포트포워딩 규칙 등록표
 
@@ -167,7 +167,7 @@ flowchart TB
 
 > 💡 **포트 전환 주의사항**:
 > - 기존 Navidrome에서 쓰던 `4533` 포트포워딩 규칙은 삭제하거나 비활성화하고, **`4747` 포트 규칙을 새로 추가**해 주세요.
-> - 모바일 앱(Amperfy, Ultrasonic, Substreamer 등)에서 서버 주소 입력 시 `http://your-domain.asuscomm.com:4747` 로 포트 번호를 지정하여 연결합니다.
+> - 모바일 앱(Amperfy, Ultrasonic, Substreamer 등)에서 서버 주소 입력 시 `http://your-domain.iptime.org:4747` 로 포트 번호를 지정하여 연결합니다.
 
 ---
 

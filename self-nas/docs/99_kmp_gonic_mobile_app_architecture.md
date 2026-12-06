@@ -116,7 +116,7 @@ data class PlaybackState(
 
 ```
 [ 1. 서버 설정 화면 (최초 1회) ]
-  ➔ NAS 주소 (http://your-domain.asuscomm.com:4747) & 계정 입력
+  ➔ NAS 주소 (http://your-domain.iptime.org:4747) & 계정 입력
        │
        ▼
 [ 2. 메인 폴더 탐색기 (Folder Explorer) ] ◄─── (하단 미니 플레이어 상주)

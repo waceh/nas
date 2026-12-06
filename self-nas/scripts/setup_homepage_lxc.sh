@@ -171,34 +171,34 @@ cat << 'SERVICES_EOF' > /opt/homepage/config/services.yaml
 - \"미디어 서비스\":
     - \"Immich Photo\":
         icon: immich.png
-        href: http://waceh.asuscomm.com:2283
+        href: http://waceh.iptime.org:2283
         description: \"AI 사진 백업 / 앨범 인식 (WD Gold 4TB)\"
         ping: http://192.168.1.103:2283
     - \"Gonic Music\":
         icon: gonic.png
-        href: http://waceh.asuscomm.com:4747
+        href: http://waceh.iptime.org:4747
         description: \"무손실 음악 스트리밍 / Amperfy (WD Gold 4TB)\"
         ping: http://192.168.1.104:4747
     - \"Jellyfin Video\":
         icon: jellyfin.png
-        href: http://waceh.asuscomm.com:8096
+        href: http://waceh.iptime.org:8096
         description: \"iGPU QuickSync 4K 비디오 (WD White 18TB / 8TB)\"
         ping: http://192.168.1.105:8096
 
 - \"인프라 & 관제\":
     - \"Proxmox VE\":
         icon: proxmox.png
-        href: https://waceh.asuscomm.com:8006
+        href: https://waceh.iptime.org:8006
         description: \"하이퍼바이저 호스트\"
         ping: https://192.168.1.200:8006
     - \"Xpenology DSM\":
         icon: synology.png
-        href: http://waceh.asuscomm.com:5000
+        href: http://waceh.iptime.org:5000
         description: \"Pure Storage Core\"
         ping: http://192.168.1.132:5000
     - \"Cockpit GUI\":
         icon: cockpit.png
-        href: https://waceh.asuscomm.com:9090
+        href: https://waceh.iptime.org:9090
         description: \"디스크 S.M.A.R.T/온도\"
         ping: https://192.168.1.200:9090
     - \"AdGuard Home\":
@@ -208,7 +208,7 @@ cat << 'SERVICES_EOF' > /opt/homepage/config/services.yaml
         ping: http://192.168.1.102
     - \"Uptime Kuma\":
         icon: uptime-kuma.png
-        href: http://waceh.asuscomm.com:3001
+        href: http://waceh.iptime.org:3001
         description: \"24시간 장애 감시\"
         ping: http://127.0.0.1:3001
 
@@ -283,6 +283,6 @@ echo ""
 echo -e "${GREEN}====================================================${NC}"
 echo -e "${GREEN}  Homepage & Uptime Kuma 통합 LXC (${CTID}) 완료!    ${NC}"
 echo -e "${GREEN}====================================================${NC}"
-echo -e " 1. 🏠 Homepage 대시보드: ${BLUE}http://${IP_ADDR%/*}:3000${NC} 또는 ${BLUE}http://waceh.asuscomm.com:3000${NC}"
-echo -e " 2. 📊 Uptime Kuma 관제:  ${BLUE}http://${IP_ADDR%/*}:3001${NC} 또는 ${BLUE}http://waceh.asuscomm.com:3001${NC}"
+echo -e " 1. 🏠 Homepage 대시보드: ${BLUE}http://${IP_ADDR%/*}:3000${NC} 또는 ${BLUE}http://waceh.iptime.org:3000${NC}"
+echo -e " 2. 📊 Uptime Kuma 관제:  ${BLUE}http://${IP_ADDR%/*}:3001${NC} 또는 ${BLUE}http://waceh.iptime.org:3001${NC}"
 echo -e "${GREEN}====================================================${NC}"

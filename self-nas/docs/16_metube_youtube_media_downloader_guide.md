@@ -37,9 +37,9 @@ curl -fsSL https://raw.githubusercontent.com/waceh/nas/main/self-nas/scripts/set
 
 ## ⚙️ 3. 접속 주소 및 포트 정보
 
-| 서비스 명칭 | 내부 접속 URL | 외부 접속 URL (ASUS DDNS) | 소모 RAM | 기본 직통 저장 경로 |
+| 서비스 명칭 | 내부 접속 URL | 외부 접속 URL (ipTIME DDNS) | 소모 RAM | 기본 직통 저장 경로 |
 | :--- | :--- | :--- | :---: | :--- |
-| 📹 **MeTube 웹 UI** | `http://192.168.1.107:8081` | `http://waceh.asuscomm.com:8081` | ~40 MB | **동영상**: `/volume1/video/downloads`<br/>**음원**: `/volume1/music/downloads`<br/>**임시**: `/volume1/temp/downloads` |
+| 📹 **MeTube 웹 UI** | `http://192.168.1.107:8081` | `http://waceh.iptime.org:8081` | ~40 MB | **동영상**: `/volume1/video/downloads`<br/>**음원**: `/volume1/music/downloads`<br/>**임시**: `/volume1/temp/downloads` |
 
 ---
 

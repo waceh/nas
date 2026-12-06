@@ -56,7 +56,8 @@
 
 ## 🌐 4. 네트워크 & 포트포워딩 구성표
 
-- **공유기 게이트웨이**: `192.168.1.1` (ASUS 공유기, DDNS: `waceh.asuscomm.com`)
+- **공유기 게이트웨이**: `192.168.1.1` (ipTIME BE3600plus, DDNS: `waceh.iptime.org`, 2026-12-06 ASUS에서 교체 ➔ [`02_network_setup.md`](02_network_setup.md))
+- **외부 개방 포트 (ipTIME 포트포워드)**: `2283`(Immich), `4747`(Gonic), `8096`(Jellyfin), `5055`(Jellyseerr), `6881` TCP/UDP(qBittorrent 수신). 그 외는 모두 Tailscale 경유
 - **Proxmox 메인 IP (`vmbr0`)**: `192.168.1.200` (`https://192.168.1.200:8006`, Cockpit: `:9090`)
 - **헤놀로지 메인 IP (`vmbr0`)**: `192.168.1.132` (`http://192.168.1.132:5000`)
 - **토렌트 스택 전용선 (`vmbr1`)**: `192.168.1.109` (qBit `:8080`, Jellyseerr `:5055`)
@@ -67,20 +68,20 @@
 
 | 서비스 | 내부 IP 및 포트 | 외부 포트 / 접속 방식 | 클라이언트 앱 및 연동 |
 | :--- | :--- | :--- | :---: |
-| **Homepage 대시보드** | `http://192.168.1.107:3000` | **`3000` (TCP)** | 올인원 시작페이지 포털 & 실시간 리소스 관제 |
+| **Homepage 대시보드** | `http://192.168.1.107:3000` | **로컬 / VPN** | 올인원 시작페이지 포털 & 실시간 리소스 관제 |
 | **Immich Photo** | `http://192.168.1.103:2283` | **`2283` (TCP)** | Immich 공식 모바일 앱 (iOS/Android 사진 백업) |
 | **Gonic Music** | `http://192.168.1.104:4747` | **`4747` (TCP)** | Amperfy (iOS), Ultrasonic (Android), CarPlay |
 | **Jellyfin Video** | `http://192.168.1.105:8096` | **`8096` (TCP)** | Swiftfin, Infuse, Jellyfin 스마트TV 앱 |
-| **MeTube Downloader** | `http://192.168.1.107:8081` | **`8081` (TCP)** | YouTube/웹 영상 4K & 고음질 음원 추출 다운로더 |
+| **MeTube Downloader** | `http://192.168.1.107:8081` | **로컬 / VPN** | YouTube/웹 영상 4K & 고음질 음원 추출 다운로더 |
 | **Jellyseerr Request** | `http://192.168.1.109:5055` | **`5055` (TCP)** | 넷플릭스 스타일 미디어 원클릭 탐색 및 요청 포털 |
 | **Radarr (영화 봇)** | `http://192.168.1.109:7878` | **로컬 / VPN** | 영화 자동 탐색, 자막 매칭 및 `/pds1/Video/Movie` 분류 |
 | **Sonarr (드라마 봇)** | `http://192.168.1.109:8989` | **로컬 / VPN** | 드라마/애니/예능 방영 추적 및 `/pds1/Video/drama` 분류 |
 | **Prowlarr (인덱서 허브)**| `http://192.168.1.109:9696` | **로컬 / VPN** | 토렌트 인덱서 통합 관리 및 Radarr/Sonarr 자동 연동 |
 | **FlareSolverr** | `http://192.168.1.109:8191` | **내부 전용** | Cloudflare 보안 및 통신사 SNI 차단 자동 우회 |
-| **qBittorrent** | `http://192.168.1.109:8080` | **`8080` (TCP)** | 스마트 버퍼링 다운로더 (WD Gold 4TB 1차 조각 쓰기) |
-| **Uptime Kuma** | `http://192.168.1.107:3001` | **`3001` (TCP) / 로컬** | 24시간 실시간 장애/복구 텔레그램 봇 알림 |
+| **qBittorrent** | `http://192.168.1.109:8080` | **로컬 / VPN** (수신 `6881` TCP/UDP만 개방) | 스마트 버퍼링 다운로더 (WD Gold 4TB 1차 조각 쓰기) |
+| **Uptime Kuma** | `http://192.168.1.107:3001` | **로컬 / VPN** | 24시간 실시간 장애/복구 텔레그램 봇 알림 |
 | **AdGuard Home** | `http://192.168.1.102` | **포트 53 (DNS) / 80** | 집안 전체 광고 차단 & 로컬 DNS (`nas.home`) |
-| **Cockpit GUI** | `https://192.168.1.200:9090` | **`9090` (HTTPS) / 로컬** | 5대 물리 디스크 실시간 온도 & S.M.A.R.T 건강도 |
+| **Cockpit GUI** | `https://192.168.1.200:9090` | **로컬 / VPN** | 5대 물리 디스크 실시간 온도 & S.M.A.R.T 건강도 |
 
 ---
 
@@ -127,6 +128,11 @@ bash /root/nas_power.sh shutdown-host
   - `LXC 103 (Immich)` 및 `LXC 104 (Gonic)`의 fstab 마운트 옵션을 `vers=3,nolock,soft,timeo=30,intr,_netdev`로 교체 완료
   - fstab 중복 옵션 정리로 `/mnt/music` 정상 마운트 및 Amperfy 모바일 스트리밍 100% 정상화
   - 헤놀로지 HDD 대기 시간 1시간 최적화 (음악/사진 딜레이 0초 vs 영상 26TB 절전 모터 정지)
+- [x] **2026-12-06 공유기 교체 (ASUS ➔ ipTIME BE3600plus)** ([`02_network_setup.md`](02_network_setup.md) 8장 체크리스트):
+  - ipTIME 내부 IP `192.168.1.1/24`, DHCP `192.168.1.10~99`, U+ Super DMZ를 ipTIME WAN MAC으로 재등록
+  - DDNS `waceh.asuscomm.com` ➔ `waceh.iptime.org`, 포트포워드 5개(2283, 4747, 8096, 5055, 6881 TCP/UDP) 재등록
+  - 헤놀로지 LAN 1이 DHCP여서 `.12`를 받아 NFS가 끊긴 문제 발견 ➔ DSM에서 `192.168.1.132` 정적 IP로 고정
+  - DSM 라우터 구성(UPnP)이 SSH, Telnet, SMB, NFS, DSM 관리 포트를 인터넷에 열어 둔 것 발견 ➔ 규칙 전부 삭제. UPnP 규칙에는 Tailscale만 남김
 - [x] **Step 7. Graceful 순차 기동·종료 순서(`order 1 ➔ order 2`) 전수 검증 완료**:
   - `VM 101 (헤놀로지)`: `order=1,up=30,down=30` (스토리지 코어 최우선 기동 / 최후 종료)
   - `LXC 102~107 (전체 컨테이너)`: `order=2` (DB 플러시 후 선 종료)
@@ -138,7 +144,7 @@ bash /root/nas_power.sh shutdown-host
 
 #### 1️⃣ [AdGuard Home] 초기 셋업 마법사 및 공유기 연동 (완료 ✅)
 - [x] 브라우저에서 `http://192.168.1.102:3000` 접속 ➔ 관리자 계정 생성 및 포트 설정.
-- [x] ASUS 공유기(`192.168.1.1`) [LAN] ➔ [DHCP 서버] ➔ DNS 1번에 `192.168.1.102` 등록하여 **집안 전체 기기 광고 자동 차단** 활성화.
+- [x] 공유기(`192.168.1.1`) DHCP 서버의 DNS에 `192.168.1.102` 등록하여 **집안 전체 기기 광고 자동 차단** 활성화.
 - [x] AdGuard [필터링 ➔ DNS 변경] 메뉴에서 `nas.home`, `photo.home`, `music.home`, `video.home`, `pve.home`, `dsm.home` 내부 도메인 매핑 완료.
 
 
@@ -162,7 +168,7 @@ bash /root/nas_power.sh shutdown-host
 #### 5️⃣ [보안 강화] Tailscale 하이브리드 Subnet Router 구축 (완료 ✅)
 - [x] Proxmox 호스트에 Tailscale WireGuard 서브넷 라우터(`192.168.1.0/24`) 구축 완료 (`setup_tailscale_subnet_router.sh`).
 - [x] 관리자 핵심 포트(PVE 8006, DSM 5000, Cockpit 9090, SSH 22)를 Tailscale 암호화 터널로 완전 보호.
-- [x] 가족 미디어(Immich, Gonic, Jellyfin)는 포트포워딩 유지로 VPN 없이 24시간 원활한 접속 보장.
+- [x] 가족 미디어(Immich, Gonic, Jellyfin, Jellyseerr)는 포트포워딩 유지로 VPN 없이 24시간 원활한 접속 보장.
 
 #### 6️⃣ [미래 장기 목표] 헤놀로지 VM 101 완전 제거 및 Proxmox 네이티브 스토리지 전환
 - [ ] 하드디스크 3대를 Proxmox 호스트 네이티브(ZFS / ext4)로 마운트.
@@ -187,7 +193,7 @@ bash /root/nas_power.sh shutdown-host
 
 ### 🏗️ 1. 초기 인프라 및 스토리지 구축 (01~08)
 - [01. Proxmox VE 8.x 설치 및 초기 환경 설정](01_proxmox_install.md)
-- [02. 네트워크 구성 및 이중 NAT/브리지 모드 설정](02_network_setup.md)
+- [02. 네트워크 구성 (ipTIME, Super DMZ, DDNS, 포트포워딩, 공유기 교체 체크리스트)](02_network_setup.md)
 - [03. 물리 디스크 Raw Passthrough 설정 매뉴얼](03_disk_passthrough.md)
 - [04. Xpenology (헤놀로지) VM 101 설치 가이드](04_xpenology_install.md)
 - [05. WD Gold 4TB 5대 공유폴더 및 NFS 스토리지 구성](05_wd_gold_storage_setup.md)
