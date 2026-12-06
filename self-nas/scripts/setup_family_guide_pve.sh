@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# 가족용 NAS 사용법 페이지(family_guide.html)를 LXC 107에서 서비스
+# 사용자용 NAS 사용법 페이지(family_guide.html)를 LXC 107에서 서비스
+# - 외부 공개: ipTIME 포트포워드 8088 -> 192.168.1.107:8088 (계정/비밀번호 없는 안내 페이지)
 # ==============================================================================
 # - 실행 위치: Proxmox 호스트 root
 # - LXC 107에 nginx:alpine 컨테이너(family-guide)를 띄워 :8088로 정적 페이지 제공
@@ -50,7 +51,7 @@ docker compose up -d
 sleep 2
 code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:${PORT}/")
 if [ "$code" = "200" ]; then
-  echo "[OK] 가족용 사용법 페이지: http://192.168.1.107:${PORT}"
+  echo "[OK] 사용법 페이지: http://192.168.1.107:${PORT} (외부: http://waceh.iptime.org:${PORT})"
 else
   echo "[ERROR] 응답 코드 $code"; docker logs --tail 20 family-guide || true; exit 1
 fi
