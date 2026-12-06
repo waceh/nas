@@ -112,6 +112,8 @@ GONIC_DB_PATH=/var/lib/gonic/data/gonic.db
 GONIC_LISTEN_ADDR=0.0.0.0:4747
 GONIC_SCAN_INTERVAL=60
 GONIC_JUKEBOX_ENABLED=false
+# Synology 메타데이터(@eaDir), 휴지통(#recycle), macOS 찌꺼기(.DS_Store)는 색인 제외
+GONIC_EXCLUDE_PATTERN='(@eaDir|[.]DS_Store|#recycle)'
 ENV
 
   # systemd 서비스 등록
